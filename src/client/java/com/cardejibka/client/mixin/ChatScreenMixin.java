@@ -62,9 +62,10 @@ public abstract class ChatScreenMixin extends Screen {
     }
 
     @Inject(method = "extractRenderState", at = @At("TAIL"))
-    private void chatselect$onRender(GuiGraphicsExtractor graphics, int mouseX, int mouseY,
-                                     float partialTick, CallbackInfo ci) {
+    private void chatselect$onRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         Minecraft mc = Minecraft.getInstance();
+        int mouseX = (int) mc.mouseHandler.getScaledXPos(mc.getWindow());
+        int mouseY = (int) mc.mouseHandler.getScaledYPos(mc.getWindow());
 
         MouseButtonEvent click = chatselect$selection.update(mc, mouseX, mouseY);
         if (click != null) {

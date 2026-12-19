@@ -97,7 +97,7 @@ public final class ChatSelection {
             return;
         }
 
-        int i = Mth.clamp(hit.under(), 0, glyphs.size() - 1);
+        int i = clamp(hit.under(), 0, glyphs.size() - 1);
         int kind = glyphs.kind(i);
         int start = i;
         int end = i + 1;
@@ -245,7 +245,7 @@ public final class ChatSelection {
             }
         }
 
-        row = Mth.clamp(row, 0, layout.rows - 1);
+        row = clamp(row, 0, layout.rows - 1);
         GuiMessage.Line line = layout.lines.get(row + layout.scroll);
         Glyphs glyphs = Glyphs.of(line.content());
 
@@ -369,6 +369,10 @@ public final class ChatSelection {
             return new Range(lines, h, headCh, a, anchorCh);
         }
         return new Range(lines, a, Math.min(anchorCh, headCh), a, Math.max(anchorCh, headCh));
+    }
+
+    private static int clamp(int value, int min, int max) {
+        return value < min ? min : Math.min(value, max);
     }
 
     private static int indexOf(List<GuiMessage.Line> lines, GuiMessage.Line line) {
